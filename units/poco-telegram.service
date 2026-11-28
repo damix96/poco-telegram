@@ -1,0 +1,18 @@
+[Unit]
+Description=POCO Assist Telegram Client & Dynamic UI Engine
+After=poco-assist.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/poco-telegram
+EnvironmentFile=%h/poco-assist/state/service.env
+EnvironmentFile=-%h/poco-telegram/.env
+Environment=PATH=%h/.bun/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=NODE_TLS_REJECT_UNAUTHORIZED=0
+ExecStart=%h/.bun/bin/bun run src/bot.ts
+Restart=always
+RestartSec=4
+UMask=0077
+
+[Install]
+WantedBy=default.target
